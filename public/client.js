@@ -124,15 +124,15 @@ function connectSocket(joinPayload) {
     state.socket.emit('change_room', roomId);
   });
 
-  state.socket.on('perm_error', ({ msg }) => {
+   state.socket.on('perm_error', ({ msg }) => {
     showAnno(msg);
   });
 
-
+  state.socket.on('full_reset', () => {
     document.getElementById('messages-area').innerHTML = '';
     showAnno('🔄 تم إعادة ضبط الشات');
   });
-
+  
   state.socket.on('connect', () => {
     const info = getDeviceInfo();
     state.socket.emit('join', {
