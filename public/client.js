@@ -599,7 +599,7 @@ function openPrivateChat(key) {
   area.scrollTop = area.scrollHeight;
 }
 
-
+function ownerFetch(url) {
   return fetch(url, {
     headers: { 'x-owner-auth': state.ownerAuth }
   }).then(r => r.json());
